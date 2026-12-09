@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vértice Fintech — Mercado</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body class="bg-vertice-bg text-slate-100 min-h-screen flex flex-col lg:flex-row antialiased">
+
+  <!-- Sidebar de Navegação -->
+  <aside class="w-full lg:w-64 bg-vertice-sidebar border-b lg:border-b-0 lg:border-r border-vertice-border p-5 flex flex-col justify-between shrink-0">
+    <div>
+      <!-- Logo -->
+      <div class="flex items-center gap-3 mb-8">
+        <div class="w-8 h-8 rounded-lg bg-vertice-purple flex items-center justify-center font-bold text-white">V</div>
+        <span class="text-xl font-bold tracking-tight">Vértice</span>
+      </div>
+
+      <!-- Menu Principal -->
+      <nav aria-label="Menu principal">
+        <ul class="flex lg:flex-col gap-2 overflow-x-auto">
+          <li>
+            <a href="./index.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-vertice-purple/15 text-violet-400 border border-vertice-purple/40 font-medium text-sm whitespace-nowrap">
+              <i class="fa-solid fa-chart-line w-4 text-center"></i>
+              <span>Mercado</span>
+            </a>
+          </li>
+          <li>
+            <a href="./pages/favoritos.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-vertice-card hover:text-slate-100 transition text-sm whitespace-nowrap">
+              <i class="fa-regular fa-star w-4 text-center"></i>
+              <span>Favoritos</span>
+            </a>
+          </li>
+          <li>
+            <a href="./pages/graficos.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-vertice-card hover:text-slate-100 transition text-sm whitespace-nowrap">
+              <i class="fa-solid fa-chart-area w-4 text-center"></i>
+              <span>Gráficos & Análise</span>
+            </a>
+          </li>
+          <li>
+            <a href="./pages/alertas.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-vertice-card hover:text-slate-100 transition text-sm whitespace-nowrap">
+              <i class="fa-regular fa-bell w-4 text-center"></i>
+              <span>Alertas de Preço</span>
+            </a>
+          </li>
+          <li>
+            <a href="./pages/resumo.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-vertice-card hover:text-slate-100 transition text-sm whitespace-nowrap">
+              <i class="fa-regular fa-file-lines w-4 text-center"></i>
+              <span>Resumo Periódico</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    <!-- Perfil do Usuário (Desktop) -->
+    <div class="hidden lg:flex items-center gap-3 pt-4 border-t border-vertice-border">
+      <div class="w-9 h-9 rounded-full bg-vertice-purple/30 border border-vertice-purple flex items-center justify-center text-xs font-bold text-violet-300">
+        GS
+      </div>
+      <div>
+        <p class="text-sm font-medium text-slate-200">Gabriel S.</p>
+        <p class="text-xs text-slate-400">Conta Pro</p>
+      </div>
+    </div>
+  </aside>
+
+    <!-- Conteúdo Principal -->
+  <main class="flex-1 p-5 lg:p-8 flex flex-col gap-6 max-w-7xl mx-auto w-full">
+
+    <!-- Cabeçalho da Tela -->
+    <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <h1 class="text-2xl lg:text-3xl font-bold tracking-tight">Mercado</h1>
+        <p class="text-sm text-slate-400 mt-1">O mercado em perspectiva. Seus próximos movimentos começam aqui.</p>
+      </div>
+      <div class="flex items-center gap-3 self-start sm:self-auto">
+        <span class="bg-vertice-card border border-vertice-border text-slate-300 text-xs font-medium px-3.5 py-2 rounded-lg">
+          Mercado fechado
+        </span>
+        <a href="./pages/alertas.html" aria-label="Alertas de preço" class="w-9 h-9 bg-vertice-card hover:bg-vertice-border/60 border border-vertice-border rounded-lg flex items-center justify-center text-slate-300 transition">
+          <i class="fa-regular fa-bell text-sm"></i>
+        </a>
+      </div>
+    </header>
+
+    <!-- Barra de Busca e Status B3 -->
+    <section aria-label="Busca e status do mercado" class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div class="relative flex-1 max-w-2xl">
+        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-sm"></i>
+        <input
+          type="text"
+          placeholder="Busque um ticker ou empresa. Ex.: PETR4, Petrobras"
+          class="w-full bg-vertice-card border border-vertice-border rounded-xl pl-10 pr-4 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-vertice-purple transition"
+        >
+      </div>
+      <div class="flex items-center justify-between md:justify-end gap-4">
+        <span class="bg-vertice-card border border-vertice-border text-slate-400 text-xs font-medium px-3 py-1.5 rounded-lg">
+          B3 · Encerrado
+        </span>
+        <span class="text-xs text-slate-500">14 out. · 17:10 BRT</span>
+      </div>
+    </section>
+
+    <!-- Linha 1: Cards de Índices (IBOVESPA, IFIX, DÓLAR COMERCIAL) -->
+    <section aria-label="Principais índices" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <!-- IBOVESPA -->
+      <article class="bg-vertice-card border border-vertice-border hover:border-vertice-purple/50 rounded-xl p-5 flex flex-col justify-between gap-4 transition">
+        <div class="flex items-center justify-between text-slate-400">
+          <span class="text-xs font-medium uppercase tracking-wider">IBOVESPA</span>
+          <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-60"></i>
+        </div>
+        <div class="flex items-end justify-between gap-3">
+          <div>
+            <strong class="text-2xl lg:text-[26px] font-bold tracking-tight block">129.684,32</strong>
+            <p class="text-xs mt-1.5">
+              <span class="font-semibold text-emerald-400">+0,82%</span>
+              <span class="text-slate-500 ml-1">pontos · no dia</span>
+            </p>
+          </div>
+          <!-- Troque por <img src="./images/sparkline-ibov.svg" ...> quando exportar só a linha no Figma -->
+          <svg viewBox="0 0 90 32" class="w-20 h-8 shrink-0 overflow-visible" aria-hidden="true">
+            <path d="M2 26 L18 18 L28 21 L44 10 L56 14 L72 6 L88 4" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </article>
+
+      <!-- IFIX -->
+      <article class="bg-vertice-card border border-vertice-border hover:border-vertice-purple/50 rounded-xl p-5 flex flex-col justify-between gap-4 transition">
+        <div class="flex items-center justify-between text-slate-400">
+          <span class="text-xs font-medium uppercase tracking-wider">IFIX</span>
+          <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-60"></i>
+        </div>
+        <div class="flex items-end justify-between gap-3">
+          <div>
+            <strong class="text-2xl lg:text-[26px] font-bold tracking-tight block">3.412,86</strong>
+            <p class="text-xs mt-1.5">
+              <span class="font-semibold text-emerald-400">+0,35%</span>
+              <span class="text-slate-500 ml-1">pontos · no dia</span>
+            </p>
+          </div>
+          <!-- Troque por <img src="./images/sparkline-ifix.svg" ...> quando exportar só a linha no Figma -->
+          <svg viewBox="0 0 90 32" class="w-20 h-8 shrink-0 overflow-visible" aria-hidden="true">
+            <path d="M2 25 L16 20 L30 22 L46 12 L60 15 L74 8 L88 5" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </article>
+
+      <!-- DÓLAR COMERCIAL -->
+      <article class="bg-vertice-card border border-vertice-border hover:border-vertice-purple/50 rounded-xl p-5 flex flex-col justify-between gap-4 transition">
+        <div class="flex items-center justify-between text-slate-400">
+          <span class="text-xs font-medium uppercase tracking-wider">DÓLAR COMERCIAL</span>
+          <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-60"></i>
+        </div>
+        <div class="flex items-end justify-between gap-3">
+          <div>
+            <strong class="text-2xl lg:text-[26px] font-bold tracking-tight block">R$ 5,42</strong>
+            <p class="text-xs mt-1.5">
+              <span class="font-semibold text-rose-400">-0,24%</span>
+              <span class="text-slate-500 ml-1">USD/BRL · no dia</span>
+            </p>
+          </div>
+          <!-- Troque por <img src="./images/sparkline-dolar.svg" ...> quando exportar só a linha no Figma -->
+          <svg viewBox="0 0 90 32" class="w-20 h-8 shrink-0 overflow-visible" aria-hidden="true">
+            <path d="M2 6 L16 11 L28 8 L44 17 L58 15 L72 24 L88 28" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </article>
+    </section>
+
+    <!-- Linha 2: Panorama do Mercado (SVG exportado do Figma) -->
+    <section aria-label="Panorama do mercado" class="bg-vertice-card border border-vertice-border rounded-xl p-4">
+      <img
+        src="./images/grafico-mercado.svg"
+        alt="Gráfico de desempenho intradiário do Ibovespa"
+        class="w-full h-auto rounded-lg"
+      >
+    </section>
+
+    <!-- Linha 3: Maiores Altas e Maiores Baixas -->
+    <section aria-label="Movimentações do dia" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <!-- Maiores Altas -->
+      <article class="bg-vertice-card border border-vertice-border rounded-xl p-5 flex flex-col gap-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-semibold">Maiores altas</h2>
+          <a href="./pages/graficos.html" class="text-xs text-violet-400 hover:underline">Ver todos</a>
+        </div>
+        <ul class="flex flex-col divide-y divide-vertice-border text-sm">
+          <li class="py-2.5 flex items-center justify-between">
+            <div>
+              <p class="font-semibold">PETR4</p>
+              <p class="text-xs text-slate-400">Petrobras PN</p>
+            </div>
+            <div class="text-right">
+              <p class="font-medium">R$ 38,72</p>
+              <p class="text-xs font-semibold text-emerald-400">+3,45%</p>
+            </div>
+          </li>
+          <li class="py-2.5 flex items-center justify-between">
+            <div>
+              <p class="font-semibold">VALE3</p>
+              <p class="text-xs text-slate-400">Vale ON</p>
+            </div>
+            <div class="text-right">
+              <p class="font-medium">R$ 61,15</p>
+              <p class="text-xs font-semibold text-emerald-400">+2,18%</p>
+            </div>
+          </li>
+          <li class="py-2.5 flex items-center justify-between">
+            <div>
+              <p class="font-semibold">WEGE3</p>
+              <p class="text-xs text-slate-400">WEG ON</p>
+            </div>
+            <div class="text-right">
+              <p class="font-medium">R$ 54,90</p>
+              <p class="text-xs font-semibold text-emerald-400">+1,89%</p>
+            </div>
+          </li>
+        </ul>
+      </article>
+
+      <!-- Maiores Baixas -->
+      <article class="bg-vertice-card border border-vertice-border rounded-xl p-5 flex flex-col gap-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-semibold">Maiores baixas</h2>
+          <a href="./pages/graficos.html" class="text-xs text-violet-400 hover:underline">Ver todos</a>
+        </div>
+        <ul class="flex flex-col divide-y divide-vertice-border text-sm">
+          <li class="py-2.5 flex items-center justify-between">
+            <div>
+              <p class="font-semibold">MGLU3</p>
+              <p class="text-xs text-slate-400">Magazine Luiza ON</p>
+            </div>
+            <div class="text-right">
+              <p class="font-medium">R$ 9,40</p>
+              <p class="text-xs font-semibold text-rose-400">-4,12%</p>
+            </div>
+          </li>
+          <li class="py-2.5 flex items-center justify-between">
+            <div>
+              <p class="font-semibold">AZUL4</p>
+              <p class="text-xs text-slate-400">Azul PN</p>
+            </div>
+            <div class="text-right">
+              <p class="font-medium">R$ 6,85</p>
+              <p class="text-xs font-semibold text-rose-400">-2,95%</p>
+            </div>
+          </li>
+          <li class="py-2.5 flex items-center justify-between">
+            <div>
+              <p class="font-semibold">COGN3</p>
+              <p class="text-xs text-slate-400">Cogna Educação ON</p>
+            </div>
+            <div class="text-right">
+              <p class="font-medium">R$ 2,14</p>
+              <p class="text-xs font-semibold text-rose-400">-2,28%</p>
+            </div>
+          </li>
+        </ul>
+      </article>
+    </section>
+
+  </main>
+
+</body>
+</html>
