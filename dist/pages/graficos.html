@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vértice Fintech — Gráficos & Análise</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="bg-vertice-bg text-slate-100 min-h-screen flex flex-col lg:flex-row antialiased">
+
+  <!-- Sidebar de Navegação -->
+  <aside class="w-full lg:w-64 bg-vertice-sidebar border-b lg:border-b-0 lg:border-r border-vertice-border p-5 flex flex-col justify-between shrink-0">
+    <div>
+      <!-- Logo -->
+      <div class="flex items-center gap-3 mb-8">
+        <div class="w-8 h-8 rounded-lg bg-vertice-purple flex items-center justify-center font-bold text-white">V</div>
+        <span class="text-xl font-bold tracking-tight">Vértice</span>
+      </div>
+
+      <!-- Menu Principal -->
+      <nav aria-label="Menu principal">
+        <ul class="flex lg:flex-col gap-2 overflow-x-auto">
+          <li>
+            <a href="../index.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-vertice-card hover:text-slate-100 transition text-sm whitespace-nowrap">
+              <i class="fa-solid fa-chart-line w-4 text-center"></i>
+              <span>Mercado</span>
+            </a>
+          </li>
+          <li>
+            <a href="./favoritos.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-vertice-card hover:text-slate-100 transition text-sm whitespace-nowrap">
+              <i class="fa-regular fa-star w-4 text-center"></i>
+              <span>Favoritos</span>
+            </a>
+          </li>
+          <li>
+            <a href="./graficos.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-vertice-purple/15 text-violet-400 border border-vertice-purple/40 font-medium text-sm whitespace-nowrap">
+              <i class="fa-solid fa-chart-area w-4 text-center"></i>
+              <span>Gráficos & Análise</span>
+            </a>
+          </li>
+          <li>
+            <a href="./alertas.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-vertice-card hover:text-slate-100 transition text-sm whitespace-nowrap">
+              <i class="fa-regular fa-bell w-4 text-center"></i>
+              <span>Alertas de Preço</span>
+            </a>
+          </li>
+          <li>
+            <a href="./resumo.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-vertice-card hover:text-slate-100 transition text-sm whitespace-nowrap">
+              <i class="fa-regular fa-file-lines w-4 text-center"></i>
+              <span>Resumo Periódico</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    <!-- Perfil do Usuário (Desktop) -->
+    <div class="hidden lg:flex items-center gap-3 pt-4 border-t border-vertice-border">
+      <div class="w-9 h-9 rounded-full bg-vertice-purple/30 border border-vertice-purple flex items-center justify-center text-xs font-bold text-violet-300">
+        GS
+      </div>
+      <div>
+        <p class="text-sm font-medium text-slate-200">Gabriel S.</p>
+        <p class="text-xs text-slate-400">Conta Pro</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Conteúdo Principal -->
+  <main class="flex-1 p-5 lg:p-8 flex flex-col gap-6 max-w-7xl mx-auto w-full">
+
+    <!-- Cabeçalho da Tela -->
+    <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <h1 class="text-2xl lg:text-3xl font-bold tracking-tight">Gráficos & Análise</h1>
+        <p class="text-sm text-slate-400 mt-1">Explore tendências, compare indicadores e acompanhe seus ativos.</p>
+      </div>
+      <div class="flex items-center gap-3 self-start sm:self-auto">
+        <button type="button" class="bg-vertice-card hover:bg-vertice-border/60 border border-vertice-border text-slate-200 text-sm font-medium px-4 py-2.5 rounded-lg transition inline-flex items-center gap-2 cursor-pointer">
+          <i class="fa-solid fa-code-compare text-xs"></i>
+          <span>Comparar ativos</span>
+        </button>
+        <a href="./alertas.html" class="bg-vertice-purple hover:bg-vertice-purple-hover text-white text-sm font-medium px-4 py-2.5 rounded-lg transition inline-flex items-center gap-2">
+          <i class="fa-solid fa-plus text-xs"></i>
+          <span>Criar alerta</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Bloco Principal: Gráfico Detalhado + Indicadores do Ativo -->
+    <section aria-label="Análise gráfica e indicadores" class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+      
+      <!-- Card do Gráfico (2 colunas no desktop) -->
+      <article class="xl:col-span-2 bg-vertice-card border border-vertice-border rounded-xl p-5 flex flex-col gap-5">
+        <!-- Barra Superior do Ativo -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-vertice-border">
+          <div class="flex items-center gap-3">
+            <select aria-label="Selecionar ativo" class="bg-vertice-bg border border-vertice-border rounded-lg px-3.5 py-2 text-sm font-semibold text-slate-100 focus:outline-none focus:border-vertice-purple">
+              <option>PETR4 — Petrobras PN</option>
+              <option>VALE3 — Vale ON</option>
+              <option>ITUB4 — Itaú Unibanco PN</option>
+              <option>WEGE3 — WEG ON</option>
+            </select>
+            <span class="hidden sm:inline-block text-xs bg-vertice-bg border border-vertice-border text-slate-400 px-2.5 py-1 rounded-md">Petróleo & Gás</span>
+          </div>
+
+          <div class="flex items-baseline gap-3">
+            <strong class="text-2xl font-bold">R$ 38,72</strong>
+            <span class="text-xs font-semibold text-emerald-400">+3,45% (+R$ 1,29)</span>
+          </div>
+        </div>
+
+        <!-- Filtros de Período -->
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1 bg-vertice-bg p-1 rounded-lg border border-vertice-border">
+            <button type="button" class="px-2.5 py-1 text-xs font-medium rounded text-slate-400 hover:text-slate-100 cursor-pointer">1D</button>
+            <button type="button" class="px-2.5 py-1 text-xs font-medium rounded text-slate-400 hover:text-slate-100 cursor-pointer">1S</button>
+            <button type="button" class="px-2.5 py-1 text-xs font-medium rounded bg-vertice-purple text-white cursor-pointer">1M</button>
+            <button type="button" class="px-2.5 py-1 text-xs font-medium rounded text-slate-400 hover:text-slate-100 cursor-pointer">6M</button>
+            <button type="button" class="px-2.5 py-1 text-xs font-medium rounded text-slate-400 hover:text-slate-100 cursor-pointer">1A</button>
+          </div>
+          <span class="text-xs text-slate-400">Escala linear · BRL</span>
+        </div>
+
+        <!-- Gráfico SVG com Linha + Barras de Volume -->
+        <div class="w-full">
+          <svg viewBox="0 0 680 240" class="w-full h-60 overflow-visible" role="img" aria-label="Gráfico de cotação e volume de PETR4">
+            <defs>
+              <linearGradient id="analiseGradient" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.35" />
+                <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.0" />
+              </linearGradient>
+            </defs>
+
+            <!-- Linhas de grade -->
+            <g stroke="#252338" stroke-dasharray="4 4" stroke-width="1">
+              <line x1="0" y1="25" x2="635" y2="25" />
+              <line x1="0" y1="75" x2="635" y2="75" />
+              <line x1="0" y1="125" x2="635" y2="125" />
+            </g>
+
+            <!-- Área e Linha de Cotação -->
+            <path d="M0 120 L70 105 L140 112 L210 85 L280 92 L350 68 L420 75 L490 48 L560 54 L635 30 L635 145 L0 145 Z" fill="url(#analiseGradient)" />
+            <path d="M0 120 L70 105 L140 112 L210 85 L280 92 L350 68 L420 75 L490 48 L560 54 L635 30" fill="none" stroke="#8B5CF6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+
+            <!-- Barras de Volume (Inferior) -->
+            <g opacity="0.75">
+              <rect x="10" y="180" width="16" height="35" rx="2" fill="#10b981" />
+              <rect x="45" y="190" width="16" height="25" rx="2" fill="#ef4444" />
+              <rect x="80" y="172" width="16" height="43" rx="2" fill="#10b981" />
+              <rect x="115" y="185" width="16" height="30" rx="2" fill="#ef4444" />
+              <rect x="150" y="168" width="16" height="47" rx="2" fill="#10b981" />
+              <rect x="185" y="176" width="16" height="39" rx="2" fill="#10b981" />
+              <rect x="220" y="192" width="16" height="23" rx="2" fill="#ef4444" />
+              <rect x="255" y="170" width="16" height="45" rx="2" fill="#10b981" />
+              <rect x="290" y="182" width="16" height="33" rx="2" fill="#ef4444" />
+              <rect x="325" y="165" width="16" height="50" rx="2" fill="#10b981" />
+              <rect x="360" y="178" width="16" height="37" rx="2" fill="#10b981" />
+              <rect x="395" y="188" width="16" height="27" rx="2" fill="#ef4444" />
+              <rect x="430" y="162" width="16" height="53" rx="2" fill="#10b981" />
+              <rect x="465" y="175" width="16" height="40" rx="2" fill="#10b981" />
+              <rect x="500" y="184" width="16" height="31" rx="2" fill="#ef4444" />
+              <rect x="535" y="168" width="16" height="47" rx="2" fill="#10b981" />
+              <rect x="570" y="160" width="16" height="55" rx="2" fill="#10b981" />
+              <rect x="605" y="170" width="16" height="45" rx="2" fill="#10b981" />
+            </g>
+
+            <!-- Eixo Y -->
+            <g fill="#64748b" font-size="11" font-family="sans-serif">
+              <text x="645" y="29">39,50</text>
+              <text x="645" y="79">38,00</text>
+              <text x="645" y="129">36,50</text>
+            </g>
+          </svg>
+
+          <!-- Legenda -->
+          <div class="flex items-center gap-5 text-xs text-slate-400 pt-2 border-t border-vertice-border">
+            <span class="inline-flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-violet-500"></span> Cotação (R$)</span>
+            <span class="inline-flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span> Volume comprador</span>
+            <span class="inline-flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500"></span> Volume vendedor</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card Indicadores do Ativo (1 coluna no desktop) -->
+      <article class="bg-vertice-card border border-vertice-border rounded-xl p-5 flex flex-col justify-between gap-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-semibold">Indicadores do ativo</h2>
+          <i class="fa-solid fa-circle-info text-slate-500 text-xs"></i>
+        </div>
+
+        <dl class="grid grid-cols-2 gap-4 text-sm">
+          <div class="bg-vertice-bg/70 border border-vertice-border rounded-lg p-3">
+            <dt class="text-xs text-slate-400">Abertura</dt>
+            <dd class="font-semibold mt-1">R$ 37,50</dd>
+          </div>
+          <div class="bg-vertice-bg/70 border border-vertice-border rounded-lg p-3">
+            <dt class="text-xs text-slate-400">Fech. anterior</dt>
+            <dd class="font-semibold mt-1">R$ 37,43</dd>
+          </div>
+          <div class="bg-vertice-bg/70 border border-vertice-border rounded-lg p-3">
+            <dt class="text-xs text-slate-400">Máxima do dia</dt>
+            <dd class="font-semibold mt-1 text-emerald-400">R$ 38,95</dd>
+          </div>
+          <div class="bg-vertice-bg/70 border border-vertice-border rounded-lg p-3">
+            <dt class="text-xs text-slate-400">Mínima do dia</dt>
+            <dd class="font-semibold mt-1 text-rose-400">R$ 37,38</dd>
+          </div>
+          <div class="bg-vertice-bg/70 border border-vertice-border rounded-lg p-3">
+            <dt class="text-xs text-slate-400">Volume financeiro</dt>
+            <dd class="font-semibold mt-1">R$ 1,42 bi</dd>
+          </div>
+          <div class="bg-vertice-bg/70 border border-vertice-border rounded-lg p-3">
+            <dt class="text-xs text-slate-400">Negócios</dt>
+            <dd class="font-semibold mt-1">68.410</dd>
+          </div>
+          <div class="bg-vertice-bg/70 border border-vertice-border rounded-lg p-3">
+            <dt class="text-xs text-slate-400">P/L</dt>
+            <dd class="font-semibold mt-1">5,42x</dd>
+          </div>
+          <div class="bg-vertice-bg/70 border border-vertice-border rounded-lg p-3">
+            <dt class="text-xs text-slate-400">Dividend Yield</dt>
+            <dd class="font-semibold mt-1 text-violet-400">14,80%</dd>
+          </div>
+        </dl>
+
+        <p class="text-xs text-slate-500">Dados consolidados do último pregão na B3.</p>
+      </article>
+    </section>
+
+    <!-- Linha Inferior: Desempenho Comparado + Ponto de Atenção -->
+    <section aria-label="Comparativo e resumo técnico" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <!-- Desempenho Comparado -->
+      <article class="bg-vertice-card border border-vertice-border rounded-xl p-5 flex flex-col justify-between gap-4">
+        <h2 class="text-base font-semibold">Desempenho comparado (30 dias)</h2>
+        <div class="grid grid-cols-3 gap-3">
+          <div class="bg-vertice-bg border border-vertice-border rounded-lg p-3.5">
+            <span class="text-xs text-slate-400 block">PETR4</span>
+            <strong class="text-lg font-bold text-emerald-400 mt-1 block">+8,42%</strong>
+          </div>
+          <div class="bg-vertice-bg border border-vertice-border rounded-lg p-3.5">
+            <span class="text-xs text-slate-400 block">Ibovespa</span>
+            <strong class="text-lg font-bold text-emerald-400 mt-1 block">+3,18%</strong>
+          </div>
+          <div class="bg-vertice-bg border border-vertice-border rounded-lg p-3.5">
+            <span class="text-xs text-slate-400 block">CDI</span>
+            <strong class="text-lg font-bold text-slate-200 mt-1 block">+0,95%</strong>
+          </div>
+        </div>
+        <p class="text-xs text-slate-400">O ativo superou o Ibovespa em +5,24 pontos percentuais no período selecionado.</p>
+      </article>
+
+      <!-- Seu Próximo Ponto de Atenção -->
+      <article class="bg-vertice-card border border-vertice-border rounded-xl p-5 flex flex-col justify-between gap-4">
+        <div>
+          <h2 class="text-base font-semibold">Seu próximo ponto de atenção</h2>
+          <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+            PETR4 aproxima-se da resistência técnica em <strong class="text-slate-200">R$ 39,20</strong> com volume acima da média dos últimos 14 pregões. Suporte imediato mapeado em <strong class="text-slate-200">R$ 37,10</strong>.
+          </p>
+        </div>
+        <button type="button" class="self-start bg-vertice-bg hover:border-vertice-purple border border-vertice-border text-xs font-medium text-slate-200 px-3.5 py-2 rounded-lg transition inline-flex items-center gap-2 cursor-pointer">
+          <i class="fa-regular fa-bookmark text-violet-400"></i>
+          <span>Salvar análise</span>
+        </button>
+      </article>
+    </section>
+
+  </main>
+
+</body>
+</html>
