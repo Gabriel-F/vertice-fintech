@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vértice Fintech — Alertas de Preço</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="bg-vertice-bg text-slate-100 min-h-screen flex flex-col lg:flex-row antialiased">
+
+  <!-- Sidebar de Navegação -->
+  <aside class="w-full lg:w-64 bg-vertice-sidebar border-b lg:border-b-0 lg:border-r border-vertice-border p-5 flex flex-col justify-between shrink-0">
+    <div>
+      <!-- Logo -->
+      <div class="flex items-center gap-3 mb-8">
+        <div class="w-8 h-8 rounded-lg bg-vertice-purple flex items-center justify-center font-bold text-white">V</div>
+        <span class="text-xl font-bold tracking-tight">Vértice</span>
+      </div>
+
+      <!-- Menu Principal -->
+      <nav aria-label="Menu principal">
+        <ul class="flex lg:flex-col gap-2 overflow-x-auto">
+          <li>
+            <a href="../index.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-vertice-card hover:text-slate-100 transition text-sm whitespace-nowrap">
+              <i class="fa-solid fa-chart-line w-4 text-center"></i>
+              <span>Mercado</span>
+            </a>
+          </li>
+          <li>
+            <a href="./favoritos.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-vertice-card hover:text-slate-100 transition text-sm whitespace-nowrap">
+              <i class="fa-regular fa-star w-4 text-center"></i>
+              <span>Favoritos</span>
+            </a>
+          </li>
+          <li>
+            <a href="./graficos.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-vertice-card hover:text-slate-100 transition text-sm whitespace-nowrap">
+              <i class="fa-solid fa-chart-area w-4 text-center"></i>
+              <span>Gráficos & Análise</span>
+            </a>
+          </li>
+          <li>
+            <a href="./alertas.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-vertice-purple/15 text-violet-400 border border-vertice-purple/40 font-medium text-sm whitespace-nowrap">
+              <i class="fa-solid fa-bell w-4 text-center"></i>
+              <span>Alertas de Preço</span>
+            </a>
+          </li>
+          <li>
+            <a href="./resumo.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-vertice-card hover:text-slate-100 transition text-sm whitespace-nowrap">
+              <i class="fa-regular fa-file-lines w-4 text-center"></i>
+              <span>Resumo Periódico</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    <!-- Perfil do Usuário (Desktop) -->
+    <div class="hidden lg:flex items-center gap-3 pt-4 border-t border-vertice-border">
+      <div class="w-9 h-9 rounded-full bg-vertice-purple/30 border border-vertice-purple flex items-center justify-center text-xs font-bold text-violet-300">
+        GS
+      </div>
+      <div>
+        <p class="text-sm font-medium text-slate-200">Gabriel S.</p>
+        <p class="text-xs text-slate-400">Conta Pro</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Conteúdo Principal -->
+  <main class="flex-1 p-5 lg:p-8 flex flex-col gap-6 max-w-7xl mx-auto w-full">
+
+    <!-- Cabeçalho da Tela -->
+    <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <h1 class="text-2xl lg:text-3xl font-bold tracking-tight">Alertas de Preço</h1>
+        <p class="text-sm text-slate-400 mt-1">Defina gatilhos automáticos e receba avisos quando seus ativos atingirem o alvo.</p>
+      </div>
+      <a href="#novo-alerta" class="bg-vertice-purple hover:bg-vertice-purple-hover text-white text-sm font-medium px-4 py-2.5 rounded-lg transition self-start sm:self-auto inline-flex items-center gap-2">
+        <i class="fa-solid fa-plus text-xs"></i>
+        <span>Novo alerta</span>
+      </a>
+    </header>
+
+    <!-- Linha 1: Cards de Resumo dos Alertas -->
+    <section aria-label="Resumo de alertas" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <article class="bg-vertice-card border border-vertice-border rounded-xl p-5 flex items-center gap-4">
+        <div class="w-10 h-10 rounded-lg bg-vertice-purple/15 border border-vertice-purple/30 flex items-center justify-center text-violet-400 shrink-0">
+          <i class="fa-solid fa-bell"></i>
+        </div>
+        <div>
+          <strong class="text-2xl font-bold block">6</strong>
+          <span class="text-xs text-slate-400">Alertas configurados</span>
+        </div>
+      </article>
+
+      <article class="bg-vertice-card border border-vertice-border rounded-xl p-5 flex items-center gap-4">
+        <div class="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <div>
+          <strong class="text-2xl font-bold block">2</strong>
+          <span class="text-xs text-slate-400">Disparados hoje</span>
+        </div>
+      </article>
+
+      <article class="bg-vertice-card border border-vertice-border rounded-xl p-5 flex items-center gap-4">
+        <div class="w-10 h-10 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
+          <i class="fa-regular fa-clock"></i>
+        </div>
+        <div>
+          <strong class="text-2xl font-bold block">4</strong>
+          <span class="text-xs text-slate-400">Monitorando em tempo real</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- Linha 2: Lista de Alertas + Formulário de Criação -->
+    <section aria-label="Gerenciamento de alertas" class="grid grid-cols-1 xl:grid-cols-3 gap-4 items-start">
+
+      <!-- Lista de Alertas (2 colunas no desktop) -->
+      <article class="xl:col-span-2 bg-vertice-card border border-vertice-border rounded-xl p-5 flex flex-col gap-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-1.5 bg-vertice-bg p-1 rounded-lg border border-vertice-border self-start">
+            <button type="button" class="px-3 py-1.5 text-xs font-medium rounded-md bg-vertice-purple text-white cursor-pointer">Todos (6)</button>
+            <button type="button" class="px-3 py-1.5 text-xs font-medium rounded-md text-slate-400 hover:text-slate-100 cursor-pointer">Ativos (4)</button>
+            <button type="button" class="px-3 py-1.5 text-xs font-medium rounded-md text-slate-400 hover:text-slate-100 cursor-pointer">Disparados (2)</button>
+          </div>
+          <span class="text-xs text-slate-400">Verificação contínua B3</span>
+        </div>
+
+        <ul class="flex flex-col divide-y divide-vertice-border">
+          <!-- Alerta 1 (Disparado) -->
+          <li class="py-4 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0 mt-0.5">
+                <i class="fa-solid fa-check text-xs"></i>
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <strong class="font-bold text-sm">PETR4</strong>
+                  <span class="text-xs bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded-full font-medium">Atingido</span>
+                </div>
+                <p class="text-xs text-slate-400 mt-1">Preço acima de <strong class="text-slate-200">R$ 38,50</strong> · Atual: R$ 38,72</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 self-end sm:self-center">
+              <button type="button" aria-label="Reativar alerta" class="bg-vertice-bg hover:border-vertice-purple border border-vertice-border text-xs text-slate-300 px-3 py-1.5 rounded-lg transition cursor-pointer">
+                Reativar
+              </button>
+              <button type="button" aria-label="Excluir alerta" class="w-8 h-8 bg-vertice-bg hover:border-rose-500/50 border border-vertice-border text-slate-400 hover:text-rose-400 rounded-lg flex items-center justify-center transition cursor-pointer">
+                <i class="fa-regular fa-trash-can text-xs"></i>
+              </button>
+            </div>
+          </li>
+
+          <!-- Alerta 2 (Ativo) -->
+          <li class="py-4 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-lg bg-vertice-purple/15 border border-vertice-purple/30 flex items-center justify-center text-violet-400 shrink-0 mt-0.5">
+                <i class="fa-regular fa-bell text-xs"></i>
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <strong class="font-bold text-sm">VALE3</strong>
+                  <span class="text-xs bg-vertice-purple/15 text-violet-400 border border-vertice-purple/30 px-2 py-0.5 rounded-full font-medium">Ativo</span>
+                </div>
+                <p class="text-xs text-slate-400 mt-1">Preço acima de <strong class="text-slate-200">R$ 62,00</strong> · Atual: R$ 61,15</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 self-end sm:self-center">
+              <button type="button" aria-label="Pausar alerta" class="bg-vertice-bg hover:border-vertice-purple border border-vertice-border text-xs text-slate-300 px-3 py-1.5 rounded-lg transition cursor-pointer">
+                Pausar
+              </button>
+              <button type="button" aria-label="Excluir alerta" class="w-8 h-8 bg-vertice-bg hover:border-rose-500/50 border border-vertice-border text-slate-400 hover:text-rose-400 rounded-lg flex items-center justify-center transition cursor-pointer">
+                <i class="fa-regular fa-trash-can text-xs"></i>
+              </button>
+            </div>
+          </li>
+
+          <!-- Alerta 3 (Ativo) -->
+          <li class="py-4 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-lg bg-vertice-purple/15 border border-vertice-purple/30 flex items-center justify-center text-violet-400 shrink-0 mt-0.5">
+                <i class="fa-regular fa-bell text-xs"></i>
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <strong class="font-bold text-sm">ITUB4</strong>
+                  <span class="text-xs bg-vertice-purple/15 text-violet-400 border border-vertice-purple/30 px-2 py-0.5 rounded-full font-medium">Ativo</span>
+                </div>
+                <p class="text-xs text-slate-400 mt-1">Preço abaixo de <strong class="text-slate-200">R$ 34,00</strong> · Atual: R$ 35,40</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 self-end sm:self-center">
+              <button type="button" aria-label="Pausar alerta" class="bg-vertice-bg hover:border-vertice-purple border border-vertice-border text-xs text-slate-300 px-3 py-1.5 rounded-lg transition cursor-pointer">
+                Pausar
+              </button>
+              <button type="button" aria-label="Excluir alerta" class="w-8 h-8 bg-vertice-bg hover:border-rose-500/50 border border-vertice-border text-slate-400 hover:text-rose-400 rounded-lg flex items-center justify-center transition cursor-pointer">
+                <i class="fa-regular fa-trash-can text-xs"></i>
+              </button>
+            </div>
+          </li>
+
+          <!-- Alerta 4 (Disparado) -->
+          <li class="py-4 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0 mt-0.5">
+                <i class="fa-solid fa-check text-xs"></i>
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <strong class="font-bold text-sm">MXRF11</strong>
+                  <span class="text-xs bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded-full font-medium">Atingido</span>
+                </div>
+                <p class="text-xs text-slate-400 mt-1">Preço abaixo de <strong class="text-slate-200">R$ 10,15</strong> · Atual: R$ 10,12</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 self-end sm:self-center">
+              <button type="button" aria-label="Reativar alerta" class="bg-vertice-bg hover:border-vertice-purple border border-vertice-border text-xs text-slate-300 px-3 py-1.5 rounded-lg transition cursor-pointer">
+                Reativar
+              </button>
+              <button type="button" aria-label="Excluir alerta" class="w-8 h-8 bg-vertice-bg hover:border-rose-500/50 border border-vertice-border text-slate-400 hover:text-rose-400 rounded-lg flex items-center justify-center transition cursor-pointer">
+                <i class="fa-regular fa-trash-can text-xs"></i>
+              </button>
+            </div>
+          </li>
+        </ul>
+      </article>
+
+      <!-- Formulário Lateral: Criar Novo Alerta -->
+      <article id="novo-alerta" class="bg-vertice-card border border-vertice-border rounded-xl p-5 flex flex-col gap-4">
+        <div>
+          <h2 class="text-base font-semibold">Criar novo alerta</h2>
+          <p class="text-xs text-slate-400 mt-1">Configure o gatilho de preço desejado.</p>
+        </div>
+
+        <form class="flex flex-col gap-4 text-sm">
+          <div class="flex flex-col gap-1.5">
+            <label for="alerta-ativo" class="text-xs font-medium text-slate-300">Ativo (Ticker)</label>
+            <select id="alerta-ativo" class="bg-vertice-bg border border-vertice-border rounded-lg px-3 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-vertice-purple">
+              <option>PETR4 — Petrobras PN</option>
+              <option>VALE3 — Vale ON</option>
+              <option>ITUB4 — Itaú Unibanco PN</option>
+              <option>MXRF11 — Maxi Renda FII</option>
+              <option>WEGE3 — WEG ON</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="alerta-condicao" class="text-xs font-medium text-slate-300">Condição de disparo</label>
+            <select id="alerta-condicao" class="bg-vertice-bg border border-vertice-border rounded-lg px-3 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-vertice-purple">
+              <option>Preço atingir ou superar</option>
+              <option>Preço cair abaixo de</option>
+              <option>Variação diária acima de (%)</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="alerta-valor" class="text-xs font-medium text-slate-300">Valor-alvo (R$)</label>
+            <input
+              id="alerta-valor"
+              type="text"
+              placeholder="Ex.: 40,00"
+              class="bg-vertice-bg border border-vertice-border rounded-lg px-3 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-vertice-purple"
+            >
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <span class="text-xs font-medium text-slate-300">Notificar via</span>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <label class="flex items-center gap-2 bg-vertice-bg border border-vertice-border rounded-lg px-3 py-2 cursor-pointer">
+                <input type="checkbox" checked class="accent-violet-600">
+                <span>Painel Vértice</span>
+              </label>
+              <label class="flex items-center gap-2 bg-vertice-bg border border-vertice-border rounded-lg px-3 py-2 cursor-pointer">
+                <input type="checkbox" checked class="accent-violet-600">
+                <span>E-mail</span>
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full bg-vertice-purple hover:bg-vertice-purple-hover text-white font-medium py-2.5 rounded-lg transition mt-1 cursor-pointer">
+            Salvar alerta
+          </button>
+        </form>
+      </article>
+    </section>
+
+  </main>
+
+</body>
+</html>
