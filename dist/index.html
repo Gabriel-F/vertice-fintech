@@ -9,7 +9,7 @@
 </head>
 <body class="bg-vertice-bg text-slate-100 min-h-screen flex flex-col lg:flex-row antialiased">
 
-    <!-- Sidebar de Navegação -->
+      <!-- Sidebar de Navegação -->
   <aside class="w-full lg:w-64 bg-vertice-sidebar border-b lg:border-b-0 lg:border-r border-vertice-border p-5 flex flex-col justify-between shrink-0">
     <div>
       <!-- Topo: Logo + Usuário no Mobile -->
@@ -19,7 +19,7 @@
           <span class="text-xl font-bold tracking-tight">Vértice</span>
         </div>
 
-        <!-- Perfil Compacto (Visível apenas em Mobile/Tablet) -->
+        <!-- Perfil Compacto (Mobile/Tablet) -->
         <div class="flex lg:hidden items-center gap-2.5">
           <div class="text-right">
             <p class="text-xs font-medium text-slate-200 leading-tight">Gabriel S.</p>
@@ -35,8 +35,41 @@
         </div>
       </div>
 
-      <!-- Menu Principal (mantém os 5 <li> da respectiva página) -->
-      ...
+      <!-- Menu Principal -->
+      <nav aria-label="Menu principal">
+        <ul class="flex lg:flex-col gap-2 overflow-x-auto">
+          <li>
+            <a href="./index.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-vertice-purple/15 text-violet-400 border border-vertice-purple/40 font-medium text-sm whitespace-nowrap">
+              <i class="fa-solid fa-chart-line w-4 text-center"></i>
+              <span>Mercado</span>
+            </a>
+          </li>
+          <li>
+            <a href="./pages/favoritos.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-vertice-card hover:text-slate-100 transition text-sm whitespace-nowrap">
+              <i class="fa-regular fa-star w-4 text-center"></i>
+              <span>Favoritos</span>
+            </a>
+          </li>
+          <li>
+            <a href="./pages/graficos.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-vertice-card hover:text-slate-100 transition text-sm whitespace-nowrap">
+              <i class="fa-solid fa-chart-area w-4 text-center"></i>
+              <span>Gráficos & Análise</span>
+            </a>
+          </li>
+          <li>
+            <a href="./pages/alertas.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-vertice-card hover:text-slate-100 transition text-sm whitespace-nowrap">
+              <i class="fa-regular fa-bell w-4 text-center"></i>
+              <span>Alertas de Preço</span>
+            </a>
+          </li>
+          <li>
+            <a href="./pages/resumo.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-vertice-card hover:text-slate-100 transition text-sm whitespace-nowrap">
+              <i class="fa-regular fa-file-lines w-4 text-center"></i>
+              <span>Resumo Periódico</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
     </div>
 
     <!-- Perfil do Usuário (Desktop) -->
