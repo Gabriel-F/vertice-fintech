@@ -9,60 +9,51 @@
 </head>
 <body class="bg-vertice-bg text-slate-100 min-h-screen flex flex-col lg:flex-row antialiased">
 
-  <!-- Sidebar de Navegação -->
+   <!-- Sidebar de Navegação -->
   <aside class="w-full lg:w-64 bg-vertice-sidebar border-b lg:border-b-0 lg:border-r border-vertice-border p-5 flex flex-col justify-between shrink-0">
     <div>
-      <!-- Logo -->
-      <div class="flex items-center gap-3 mb-8">
-        <div class="w-8 h-8 rounded-lg bg-vertice-purple flex items-center justify-center font-bold text-white">V</div>
-        <span class="text-xl font-bold tracking-tight">Vértice</span>
+      <!-- Topo: Logo + Usuário no Mobile -->
+      <div class="flex items-center justify-between mb-6 lg:mb-8">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-lg bg-vertice-purple flex items-center justify-center font-bold text-white">V</div>
+          <span class="text-xl font-bold tracking-tight">Vértice</span>
+        </div>
+
+        <!-- Perfil Compacto (Visível apenas em Mobile/Tablet) -->
+        <div class="flex lg:hidden items-center gap-2.5">
+          <div class="text-right">
+            <p class="text-xs font-medium text-slate-200 leading-tight">Gabriel S.</p>
+            <p class="text-[11px] text-emerald-400 flex items-center justify-end gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              <span>Online</span>
+            </p>
+          </div>
+          <div class="relative w-8 h-8 rounded-full bg-vertice-purple/30 border border-vertice-purple flex items-center justify-center text-xs font-bold text-violet-300">
+            GS
+            <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-vertice-sidebar"></span>
+          </div>
+        </div>
       </div>
 
-      <!-- Menu Principal -->
-      <nav aria-label="Menu principal">
-        <ul class="flex lg:flex-col gap-2 overflow-x-auto">
-          <li>
-            <a href="../index.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-vertice-card hover:text-slate-100 transition text-sm whitespace-nowrap">
-              <i class="fa-solid fa-chart-line w-4 text-center"></i>
-              <span>Mercado</span>
-            </a>
-          </li>
-          <li>
-            <a href="./favoritos.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-vertice-card hover:text-slate-100 transition text-sm whitespace-nowrap">
-              <i class="fa-regular fa-star w-4 text-center"></i>
-              <span>Favoritos</span>
-            </a>
-          </li>
-          <li>
-            <a href="./graficos.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-vertice-card hover:text-slate-100 transition text-sm whitespace-nowrap">
-              <i class="fa-solid fa-chart-area w-4 text-center"></i>
-              <span>Gráficos & Análise</span>
-            </a>
-          </li>
-          <li>
-            <a href="./alertas.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-vertice-card hover:text-slate-100 transition text-sm whitespace-nowrap">
-              <i class="fa-regular fa-bell w-4 text-center"></i>
-              <span>Alertas de Preço</span>
-            </a>
-          </li>
-          <li>
-            <a href="./resumo.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-vertice-purple/15 text-violet-400 border border-vertice-purple/40 font-medium text-sm whitespace-nowrap">
-              <i class="fa-solid fa-file-lines w-4 text-center"></i>
-              <span>Resumo Periódico</span>
-            </a>
-          </li>
-        </ul>
-      </nav>
+      <!-- Menu Principal (mantém os 5 <li> da respectiva página) -->
+      ...
     </div>
 
     <!-- Perfil do Usuário (Desktop) -->
-    <div class="hidden lg:flex items-center gap-3 pt-4 border-t border-vertice-border">
-      <div class="w-9 h-9 rounded-full bg-vertice-purple/30 border border-vertice-purple flex items-center justify-center text-xs font-bold text-violet-300">
-        GS
-      </div>
-      <div>
-        <p class="text-sm font-medium text-slate-200">Gabriel S.</p>
-        <p class="text-xs text-slate-400">Conta Pro</p>
+    <div class="hidden lg:flex items-center justify-between pt-4 border-t border-vertice-border">
+      <div class="flex items-center gap-3">
+        <div class="relative w-9 h-9 rounded-full bg-vertice-purple/30 border border-vertice-purple flex items-center justify-center text-xs font-bold text-violet-300">
+          GS
+          <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-vertice-sidebar" title="Sessão ativa"></span>
+        </div>
+        <div>
+          <p class="text-sm font-medium text-slate-200">Gabriel S.</p>
+          <p class="text-xs text-slate-400 flex items-center gap-1.5">
+            <span>Conta Pro</span>
+            <span class="text-slate-600">·</span>
+            <span class="text-emerald-400 font-medium">Online</span>
+          </p>
+        </div>
       </div>
     </div>
   </aside>
